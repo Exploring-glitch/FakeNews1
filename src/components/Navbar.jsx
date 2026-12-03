@@ -26,7 +26,6 @@ function NavLink({ item, active, onSelect }) {
       component="a"
       href={item.href}
       onClick={(event) => {
-        // Sections are added in the next pass; keep the bar self-contained.
         event.preventDefault();
         onSelect(item.label);
       }}
