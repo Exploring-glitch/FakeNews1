@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box';
 import { Navbar } from './components/Navbar';
+import { HomePage } from './pages/HomePage';
 
 function App() {
   return (
@@ -11,7 +12,9 @@ function App() {
       }}
     >
       <Navbar />
-      <Box component="main" id="home" sx={{ flexGrow: 1 }} />
+      <Box component="main" id="home" sx={{ flexGrow: 1 }}>
+        <HomePage />
+      </Box>
     </Box>
   );
 }
