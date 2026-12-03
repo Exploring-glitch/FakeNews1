@@ -104,10 +104,12 @@ export function AnalyzerPanel() {
           minRows={7}
           maxRows={10}
           fullWidth
-          aria-label="Text to verify"
           helperText={`${text.length.toLocaleString()} / ${MAX_TEXT_LENGTH.toLocaleString()} characters`}
           slotProps={{
-            htmlInput: { maxLength: MAX_TEXT_LENGTH },
+            htmlInput: {
+              maxLength: MAX_TEXT_LENGTH,
+              'aria-label': 'Text to verify',
+            },
             formHelperText: {
               sx: { mx: 0, fontSize: '0.75rem', color: 'text.secondary' },
             },
@@ -130,7 +132,6 @@ export function AnalyzerPanel() {
           type="url"
           fullWidth
           placeholder="https://example.com/article"
-          aria-label="Link to verify"
           helperText="Paste the full address, including https://"
           slotProps={{
             input: {
@@ -140,6 +141,7 @@ export function AnalyzerPanel() {
                 </InputAdornment>
               ),
             },
+            htmlInput: { 'aria-label': 'Link to verify' },
             formHelperText: {
               sx: { mx: 0, fontSize: '0.75rem', color: 'text.secondary' },
             },
