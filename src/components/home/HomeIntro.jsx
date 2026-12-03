@@ -82,28 +82,17 @@ export function HomeIntro({ now }) {
         </Typography>
       </Box>
 
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-        <Box sx={goldDot} />
-        <Typography
-          sx={{
-            fontSize: { xs: '1rem', md: '1.125rem' },
-            fontWeight: 600,
-            letterSpacing: '0.05em',
-            textTransform: 'uppercase',
-            color: 'text.secondary',
-          }}
-        >
-          Think{' '}
-          <Box component="span" sx={{ color: 'primary.main' }}>
-            ∙
-          </Box>{' '}
-          Verify{' '}
-          <Box component="span" sx={{ color: 'primary.main' }}>
-            ∙
-          </Box>{' '}
-          Trust
-        </Typography>
-      </Box>
+      <Typography
+        sx={{
+          fontSize: { xs: '1rem', md: '1.125rem' },
+          fontWeight: 600,
+          letterSpacing: '0.05em',
+          textTransform: 'uppercase',
+          color: 'text.secondary',
+        }}
+      >
+        Think ∙ Verify ∙ Trust
+      </Typography>
     </Stack>
   );
 }
