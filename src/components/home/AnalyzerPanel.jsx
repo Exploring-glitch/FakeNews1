@@ -65,12 +65,18 @@ const MEDIA_CONFIG = {
   },
 };
 
+const STATUS_MESSAGES = {
+  idle: 'Nothing leaves your browser. Your content is not stored.',
+  preview: 'This is a UI preview — analysis is not connected yet.',
+  missing: 'Add some text, a link, or a file to check first.',
+};
+
 export function AnalyzerPanel() {
   const [mode, setMode] = useState('text');
   const [text, setText] = useState('');
   const [link, setLink] = useState('');
   const [files, setFiles] = useState({ image: null, video: null, audio: null });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
 
   const isMedia = mode === 'image' || mode === 'video' || mode === 'audio';
   const canAnalyze =
@@ -82,12 +88,12 @@ export function AnalyzerPanel() {
 
   const handleModeChange = (_, nextMode) => {
     setMode(nextMode);
-    setSubmitted(false);
+    setStatus('idle');
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    if (canAnalyze) setSubmitted(true);
+    setStatus(canAnalyze ? 'preview' : 'missing');
   };
 
   const renderInput = () => {
@@ -97,7 +103,7 @@ export function AnalyzerPanel() {
           value={text}
           onChange={(event) => {
             setText(event.target.value);
-            setSubmitted(false);
+            setStatus('idle');
           }}
           placeholder="Paste an article, headline or forwarded message…"
           multiline
@@ -124,7 +130,7 @@ export function AnalyzerPanel() {
           value={link}
           onChange={(event) => {
             setLink(event.target.value);
-            setSubmitted(false);
+            setStatus('idle');
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter') handleSubmit(event);
@@ -161,7 +167,7 @@ export function AnalyzerPanel() {
         value={files[mode]}
         onChange={(file) => {
           setFiles((current) => ({ ...current, [mode]: file }));
-          setSubmitted(false);
+          setStatus('idle');
         }}
       />
     );
@@ -261,17 +267,14 @@ export function AnalyzerPanel() {
           type="submit"
           variant="contained"
           fullWidth
-          disabled={!canAnalyze}
           startIcon={<SearchOutlinedIcon />}
           sx={{
             mt: 2.5,
             height: 44,
             fontWeight: 500,
-            // Start from the former hover shade and lift slightly on hover.
-            '&:not(.Mui-disabled)': {
-              backgroundColor: 'primary.dark',
-              '&:hover': { backgroundColor: 'primary.main' },
-            },
+            // Stay gold at all times; lift slightly on hover.
+            backgroundColor: 'primary.dark',
+            '&:hover': { backgroundColor: 'primary.main' },
           }}
         >
           {isMedia ? 'Analyze media' : mode === 'link' ? 'Check link' : 'Analyze text'}
@@ -285,12 +288,15 @@ export function AnalyzerPanel() {
             minHeight: '1.2em',
             textAlign: 'center',
             fontSize: '0.75rem',
-            color: submitted ? 'primary.main' : 'text.secondary',
+            color:
+              status === 'preview'
+                ? 'primary.main'
+                : status === 'missing'
+                  ? 'error.main'
+                  : 'text.secondary',
           }}
         >
-          {submitted
-            ? 'This is a UI preview — analysis is not connected yet.'
-            : 'Nothing leaves your browser. Your content is not stored.'}
+          {STATUS_MESSAGES[status]}
         </Typography>
       </Box>
     </Box>
