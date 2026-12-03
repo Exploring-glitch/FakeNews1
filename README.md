@@ -1,16 +1,35 @@
-# React + Vite
+# KnowIT
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Know Its Truth** — a calm, clean workspace for checking news before you share it.
 
-Currently, two official plugins are available:
+This first pass contains the themed app shell and navigation only. The analysis
+flow (input, verdict, claim breakdown) comes next.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19 + Vite
+- Material UI 9 (Emotion)
+- Roboto, self-hosted through Fontsource
+- Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the Oxlint configuration
+```bash
+npm install      # install dependencies
+npm run dev      # start the dev server
+npm run build    # production build
+npm run preview  # preview the production build
+npm run lint     # lint with Oxlint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Design notes
+
+- All colours live in `src/theme/palette.js` as light and dark token sets. The
+  interface uses warm neutrals, near-black text, and a single muted gold accent.
+- `createAppTheme(mode)` in `src/theme/index.js` adds typography and component
+  overrides (flat app bar with a hairline border, small radii, quiet shadows).
+- The colour mode is persisted under `knowit-color-mode` in `localStorage` and
+  falls back to the operating system preference. `index.html` applies it before
+  first paint to avoid a flash.
+- `Navbar` renders the desktop bar and a mobile drawer from one nav item list.
+  Nav links are placeholders until the page sections and routing are added.
