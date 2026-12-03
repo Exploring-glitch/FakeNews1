@@ -1,28 +1,23 @@
 /**
  * KnowIT colour tokens.
  *
- * The palette stays deliberately quiet: warm neutrals, near-black text
- * instead of pure black, and a single muted gold accent. Values here are
- * the only place colour should be defined.
+ * Warm neutrals, near-black text instead of pure black, and a single muted
+ * terracotta accent (#AE7454). Values here are the only place colour should
+ * be defined.
  */
 
-const lightPrimary = {
-  main: '#8A6A2E',
-  light: '#A9843F',
-  dark: '#6E5322',
-  contrastText: '#FFFFFF',
-};
-
-const darkPrimary = {
-  main: '#D6B678',
-  light: '#E3C98F',
-  dark: '#B8945A',
+const accent = {
+  main: '#AE7454',
+  light: '#BC8262',
+  dark: '#9A6043',
   contrastText: '#1B1A17',
 };
 
+const ACCENT_RGB = '174, 116, 84';
+
 export const lightPalette = {
   mode: 'light',
-  primary: lightPrimary,
+  primary: { ...accent },
   secondary: { main: '#5F5B54' },
   background: {
     default: '#FBFAF7',
@@ -36,18 +31,18 @@ export const lightPalette = {
   divider: '#E7E3DB',
   action: {
     hover: '#F4F1EA',
-    selected: 'rgba(169, 132, 63, 0.12)',
-    focus: 'rgba(138, 106, 46, 0.24)',
+    selected: `rgba(${ACCENT_RGB}, 0.12)`,
+    focus: `rgba(${ACCENT_RGB}, 0.28)`,
   },
   success: { main: '#4F7A55' },
-  warning: { main: '#A9762C' },
+  warning: { main: '#9A6043' },
   error: { main: '#A44A44' },
   info: { main: '#5B7181' },
 };
 
 export const darkPalette = {
   mode: 'dark',
-  primary: darkPrimary,
+  primary: { ...accent },
   secondary: { main: '#A8A29A' },
   background: {
     default: '#1B1A17',
@@ -61,11 +56,11 @@ export const darkPalette = {
   divider: '#33312B',
   action: {
     hover: '#2A2823',
-    selected: 'rgba(214, 182, 120, 0.14)',
-    focus: 'rgba(214, 182, 120, 0.28)',
+    selected: `rgba(${ACCENT_RGB}, 0.16)`,
+    focus: `rgba(${ACCENT_RGB}, 0.3)`,
   },
   success: { main: '#7FA184' },
-  warning: { main: '#D6B678' },
+  warning: { main: '#BC8262' },
   error: { main: '#C58B86' },
   info: { main: '#8AA0AE' },
 };

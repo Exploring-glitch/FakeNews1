@@ -16,9 +16,6 @@ import { MediaDropzone } from './MediaDropzone';
 
 const MAX_TEXT_LENGTH = 5000;
 
-const BUTTON_COLOR = '#AE7454';
-const BUTTON_HOVER_COLOR = '#BC8262';
-
 const INPUT_MODES = [
   {
     value: 'text',
@@ -275,9 +272,8 @@ export function AnalyzerPanel() {
             mt: 2.5,
             height: 44,
             fontWeight: 500,
-            backgroundColor: BUTTON_COLOR,
-            color: '#1B1A17',
-            '&:hover': { backgroundColor: BUTTON_HOVER_COLOR },
+            backgroundColor: 'primary.main',
+            '&:hover': { backgroundColor: 'primary.light' },
           }}
         >
           {isMedia ? 'Analyze media' : mode === 'link' ? 'Check link' : 'Analyze text'}

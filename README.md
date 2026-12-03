@@ -37,7 +37,8 @@ npm run lint     # lint with Oxlint
 ## Design notes
 
 - All colours live in `src/theme/palette.js` as light and dark token sets. The
-  interface uses warm neutrals, near-black text, and a single muted gold accent.
+  interface uses warm neutrals, near-black text, and a single muted terracotta
+  accent (#AE7454) shared by the logo, links, indicators and buttons.
 - `createAppTheme(mode)` in `src/theme/index.js` adds typography and component
   overrides (flat app bar with a hairline border, small radii, quiet shadows).
 - The colour mode is persisted under `knowit-color-mode` in `localStorage` and
