@@ -3,13 +3,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { formatDisplayDate, getGreeting } from '../../utils/dateTime';
 
-const goldDot = {
-  width: 6,
-  height: 6,
-  borderRadius: '50%',
-  backgroundColor: 'primary.main',
-  flexShrink: 0,
-};
 
 export function HomeIntro({ now }) {
   return (
@@ -30,10 +23,9 @@ export function HomeIntro({ now }) {
             mb: 0.5,
           }}
         >
-          <Box sx={goldDot} />
           <Typography
             sx={{
-              fontSize: { xs: '0.9375rem', md: '1rem' },
+              fontSize: { xs: '1rem', md: '1.125rem' },
               fontWeight: 500,
               color: 'text.secondary',
               letterSpacing: '0.01em',
