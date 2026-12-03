@@ -22,6 +22,18 @@ npm run preview  # preview the production build
 npm run lint     # lint with Oxlint
 ```
 
+## Home page
+
+- The intro shows the real date (`Thursday 03 December 2026` style) and a
+  time-of-day greeting. `useNow` refreshes every minute so both stay correct if
+  the page is left open across midnight.
+- `AnalyzerPanel` offers five input modes — Text, Link, Image, Video and Audio.
+  Text and Link use fields; media modes use a drag-and-drop picker that shows the
+  selected file and allows replacing or removing it.
+- Submitting is intentionally a preview: the button validates that something was
+  entered and then shows "analysis is not connected yet". The future API plugs in
+  there.
+
 ## Design notes
 
 - All colours live in `src/theme/palette.js` as light and dark token sets. The
