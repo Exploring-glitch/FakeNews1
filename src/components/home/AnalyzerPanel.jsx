@@ -263,7 +263,16 @@ export function AnalyzerPanel() {
           fullWidth
           disabled={!canAnalyze}
           startIcon={<SearchOutlinedIcon />}
-          sx={{ mt: 2.5, height: 44, fontWeight: 500 }}
+          sx={{
+            mt: 2.5,
+            height: 44,
+            fontWeight: 500,
+            // Start from the former hover shade and lift slightly on hover.
+            '&:not(.Mui-disabled)': {
+              backgroundColor: 'primary.dark',
+              '&:hover': { backgroundColor: 'primary.main' },
+            },
+          }}
         >
           {isMedia ? 'Analyze media' : mode === 'link' ? 'Check link' : 'Analyze text'}
         </Button>
