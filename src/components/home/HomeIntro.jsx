@@ -60,17 +60,38 @@ export function HomeIntro({ now }) {
           With KnowIT, you stay on top of your game.
         </Typography>
 
-        <Typography
-          sx={{
-            fontSize: '0.9375rem',
-            lineHeight: 1.7,
-            color: 'text.secondary',
-            maxWidth: '42ch',
-          }}
-        >
-          Stay informed about fake news and get any suspicious content verified
-          instantly.
-        </Typography>
+        <Stack spacing={1.5}>
+          <Typography
+            sx={{
+              fontSize: '0.9375rem',
+              lineHeight: 1.7,
+              color: 'text.secondary',
+              maxWidth: '42ch',
+            }}
+          >
+            Stay informed about fake news and get any suspicious content
+            verified instantly.
+          </Typography>
+
+          <Typography
+            sx={{
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              letterSpacing: '0.02em',
+              color: 'text.secondary',
+            }}
+          >
+            Think{' '}
+            <Box component="span" sx={{ color: 'primary.main' }}>
+              ∙
+            </Box>{' '}
+            Verify{' '}
+            <Box component="span" sx={{ color: 'primary.main' }}>
+              ∙
+            </Box>{' '}
+            Trust
+          </Typography>
+        </Stack>
       </Stack>
 
       <Box
