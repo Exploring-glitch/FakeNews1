@@ -17,7 +17,7 @@ const user = {
   initials: 'G',
 };
 
-export function ProfileMenu({ compact = false }) {
+export function ProfileMenu({ compact = false, showDetails = false }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
@@ -51,7 +51,11 @@ export function ProfileMenu({ compact = false }) {
         <Avatar sx={{ width: 30, height: 30 }}>{user.initials}</Avatar>
         <Box
           sx={{
-            display: compact ? 'none' : { xs: 'none', sm: 'block' },
+            display: compact
+              ? 'none'
+              : showDetails
+                ? 'block'
+                : { xs: 'none', sm: 'block' },
             textAlign: 'left',
           }}
         >

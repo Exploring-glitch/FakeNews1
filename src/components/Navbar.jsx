@@ -235,7 +235,7 @@ export function Navbar() {
         <Box sx={{ flexGrow: 1 }} />
 
         <Divider sx={{ mb: 1.5 }} />
-        <ProfileMenu />
+        <ProfileMenu showDetails />
       </Drawer>
     </AppBar>
   );
