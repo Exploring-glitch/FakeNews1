@@ -14,9 +14,6 @@ export function useColorMode() {
   return context;
 }
 
-/**
- * Saved preference wins, otherwise follow the operating system.
- */
 export function readInitialMode() {
   if (typeof window === 'undefined') {
     return 'light';
