@@ -88,7 +88,7 @@ export function Navbar() {
             gap: { xs: 1.5, md: 2.5 },
           }}
         >
-          <Brand onClick={() => setActiveItem('Home')} />
+          <Brand />
 
           <Box sx={{ flexGrow: 1 }} />
 
@@ -179,7 +179,7 @@ export function Navbar() {
           justifyContent="space-between"
           sx={{ mb: 2 }}
         >
-          <Brand onClick={closeMobile} />
+          <Brand />
           <IconButton
             aria-label="Close navigation menu"
             onClick={closeMobile}

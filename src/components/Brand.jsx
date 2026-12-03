@@ -1,26 +1,16 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-export function Brand({ onClick }) {
+export function Brand() {
   return (
     <Box
-      component="a"
-      href="#home"
-      onClick={onClick}
-      aria-label="KnowIT, Know Its Truth. Back to home."
       sx={{
         display: 'inline-flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
         gap: '2px',
-        borderRadius: 1,
         color: 'text.primary',
-        textDecoration: 'none',
-        '&:focus-visible': {
-          outline: '2px solid',
-          outlineColor: 'action.focus',
-          outlineOffset: 4,
-        },
+        cursor: 'default',
       }}
     >
       <Typography
