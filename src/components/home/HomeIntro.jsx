@@ -62,7 +62,6 @@ export function HomeIntro({ now }) {
 
         <Typography
           sx={{
-            mt: 2,
             fontSize: '0.9375rem',
             lineHeight: 1.7,
             color: 'text.secondary',
