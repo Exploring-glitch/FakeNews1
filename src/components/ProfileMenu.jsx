@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
-import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
@@ -91,12 +91,14 @@ export function ProfileMenu({ compact = false }) {
         onClose={handleClose}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{ paper: { sx: { minWidth: 190, mt: 1 } } }}
-        MenuListProps={{ 'aria-label': 'Profile menu' }}
+        slotProps={{
+          paper: { sx: { minWidth: 190, mt: 1 } },
+          list: { 'aria-label': 'Profile menu' },
+        }}
       >
         <MenuItem onClick={handleClose}>
           <ListItemIcon sx={{ color: 'text.secondary' }}>
-            <PersonOutlineIcon fontSize="small" />
+            <PersonOutlinedIcon fontSize="small" />
           </ListItemIcon>
           Profile
         </MenuItem>
