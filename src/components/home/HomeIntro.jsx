@@ -13,46 +13,53 @@ const goldDot = {
 
 export function HomeIntro({ now }) {
   return (
-    <Stack spacing={{ xs: 2.25, md: 2.75 }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-        <Box sx={goldDot} />
+    <Stack
+      sx={{
+        height: '100%',
+        minHeight: { md: 460 },
+        justifyContent: 'space-between',
+        gap: { xs: 4, md: 6 },
+      }}
+    >
+      <Stack spacing={{ xs: 2.25, md: 2.75 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+          <Box sx={goldDot} />
+          <Typography
+            sx={{
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              color: 'text.secondary',
+              letterSpacing: '0.01em',
+            }}
+          >
+            {formatDisplayDate(now)}
+          </Typography>
+        </Box>
+
         <Typography
+          component="h1"
           sx={{
-            fontSize: '0.8125rem',
+            fontSize: { xs: '2rem', sm: '2.5rem', md: '2.75rem' },
             fontWeight: 500,
-            color: 'text.secondary',
-            letterSpacing: '0.01em',
+            letterSpacing: '-0.03em',
+            lineHeight: 1.12,
+            color: 'text.primary',
           }}
         >
-          {formatDisplayDate(now)}
+          {getGreeting(now)}, Guest!
         </Typography>
-      </Box>
 
-      <Typography
-        component="h1"
-        sx={{
-          fontSize: { xs: '2rem', sm: '2.5rem', md: '2.75rem' },
-          fontWeight: 500,
-          letterSpacing: '-0.03em',
-          lineHeight: 1.12,
-          color: 'text.primary',
-        }}
-      >
-        {getGreeting(now)}, Guest!
-      </Typography>
+        <Typography
+          sx={{
+            fontSize: { xs: '1.0625rem', md: '1.125rem' },
+            fontWeight: 500,
+            color: 'text.primary',
+            letterSpacing: '-0.005em',
+          }}
+        >
+          With KnowIT, you stay on top of your game.
+        </Typography>
 
-      <Typography
-        sx={{
-          fontSize: { xs: '1.0625rem', md: '1.125rem' },
-          fontWeight: 500,
-          color: 'text.primary',
-          letterSpacing: '-0.005em',
-        }}
-      >
-        With KnowIT, you stay on top of your game.
-      </Typography>
-
-      <Stack spacing={1.5}>
         <Typography
           sx={{
             fontSize: '0.9375rem',
@@ -64,12 +71,15 @@ export function HomeIntro({ now }) {
           Stay informed about fake news and get any suspicious content verified
           instantly.
         </Typography>
+      </Stack>
 
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+        <Box sx={goldDot} />
         <Typography
           sx={{
-            fontSize: '0.8125rem',
+            fontSize: { xs: '0.9375rem', md: '1rem' },
             fontWeight: 500,
-            letterSpacing: '0.02em',
+            letterSpacing: '0.01em',
             color: 'text.secondary',
           }}
         >
@@ -83,7 +93,7 @@ export function HomeIntro({ now }) {
           </Box>{' '}
           Trust
         </Typography>
-      </Stack>
+      </Box>
     </Stack>
   );
 }
