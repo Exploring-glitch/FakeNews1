@@ -14,7 +14,7 @@ import { Brand } from './Brand';
 import { ProfileMenu } from './ProfileMenu';
 import { ThemeToggle } from './ThemeToggle';
 
-export const navItems = [
+const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'News', href: '#news' },
   { label: 'History', href: '#history' },
