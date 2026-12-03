@@ -4,7 +4,40 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fakenews1</title>
+    <meta
+      name="description"
+      content="KnowIT — Know Its Truth. A calm, clean workspace for checking news before you share it."
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#FBFAF7"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#1B1A17"
+    />
+    <title>KnowIT — Know Its Truth</title>
+    <script>
+      // Apply the saved colour mode before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('knowit-color-mode');
+          var mode =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.style.colorScheme = mode;
+          document.documentElement.style.backgroundColor =
+            mode === 'dark' ? '#1B1A17' : '#FBFAF7';
+        } catch (error) {
+          // Storage can be unavailable; the React provider handles the default.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
