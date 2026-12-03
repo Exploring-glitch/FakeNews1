@@ -21,12 +21,19 @@ export function HomeIntro({ now }) {
         gap: { xs: 4, md: 6 },
       }}
     >
-      <Stack spacing={{ xs: 2.25, md: 2.75 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+      <Box>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.25,
+            mb: 0.5,
+          }}
+        >
           <Box sx={goldDot} />
           <Typography
             sx={{
-              fontSize: '0.8125rem',
+              fontSize: { xs: '0.9375rem', md: '1rem' },
               fontWeight: 500,
               color: 'text.secondary',
               letterSpacing: '0.01em',
@@ -51,8 +58,9 @@ export function HomeIntro({ now }) {
 
         <Typography
           sx={{
+            mt: 2,
             fontSize: { xs: '1.0625rem', md: '1.125rem' },
-            fontWeight: 500,
+            fontWeight: 600,
             color: 'text.primary',
             letterSpacing: '-0.005em',
           }}
@@ -62,6 +70,7 @@ export function HomeIntro({ now }) {
 
         <Typography
           sx={{
+            mt: 2,
             fontSize: '0.9375rem',
             lineHeight: 1.7,
             color: 'text.secondary',
@@ -71,15 +80,16 @@ export function HomeIntro({ now }) {
           Stay informed about fake news and get any suspicious content verified
           instantly.
         </Typography>
-      </Stack>
+      </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
         <Box sx={goldDot} />
         <Typography
           sx={{
-            fontSize: { xs: '0.9375rem', md: '1rem' },
-            fontWeight: 500,
-            letterSpacing: '0.01em',
+            fontSize: { xs: '1rem', md: '1.125rem' },
+            fontWeight: 600,
+            letterSpacing: '0.05em',
+            textTransform: 'uppercase',
             color: 'text.secondary',
           }}
         >
